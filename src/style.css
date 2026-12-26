@@ -1,0 +1,45 @@
+.sd{box-sizing:border-box;position:relative;display:flex;flex:1 1 auto;align-self:stretch;align-items:center;width:100%;height:100%;overflow:hidden;background:#fff;color:#000;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.sd *{box-sizing:border-box}
+.sd--night{background:#000;color:#fff}
+.sd-chart{flex:none;display:flex;align-items:center;justify-content:center}
+.sd-chart svg{display:block;font-family:inherit}
+.sd-text{flex:1;min-width:0}
+.sd-text>div{color:inherit}
+.sd-text>div:empty{display:none}
+.sd-title{font-family:"Young Serif",Georgia,serif;font-weight:400;overflow-wrap:break-word;text-wrap:balance}
+.sd-date{font-weight:700}
+.sd-full .sd-chart{width:464px;height:464px;margin:8px 0 8px 10px}
+.sd-full .sd-text{padding:0 20px 0 24px}
+.sd-full .sd-title{font-size:30px;line-height:1.1;margin-bottom:10px}
+.sd-full.sd--long .sd-title{font-size:26px}
+.sd-full.sd--xlong .sd-title{font-size:22px;line-height:1.15}
+.sd-full .sd-date{font-size:19px;line-height:1.3}
+.sd-full .sd-time,.sd-full .sd-place,.sd-full .sd-coords{font-size:16px;line-height:1.35;font-weight:500}
+.sd-half_horizontal .sd-chart,.sd-quadrant .sd-chart{width:226px;height:226px;margin:4px 0 4px 6px}
+.sd-half_horizontal .sd-text{padding:0 24px}
+.sd-half_horizontal .sd-title{font-size:28px;line-height:1.1;margin-bottom:8px}
+.sd-half_horizontal.sd--long .sd-title{font-size:24px}
+.sd-half_horizontal.sd--xlong .sd-title{font-size:21px}
+.sd-half_horizontal .sd-date{font-size:18px;line-height:1.3}
+.sd-half_horizontal .sd-text>div:nth-child(n+3){font-size:16px;line-height:1.4;font-weight:500}
+.sd-quadrant .sd-text{padding:0 12px 0 10px}
+.sd-quadrant .sd-title{font-size:18px;line-height:1.12;margin-bottom:5px}
+.sd-quadrant.sd--long .sd-title{font-size:16px}
+.sd-quadrant.sd--xlong .sd-title{font-size:15px}
+.sd-quadrant .sd-text>div:nth-child(n+2){font-size:14px;line-height:1.35}
+.sd-quadrant .sd-coords{display:none}
+.sd-half_vertical{flex-direction:column;justify-content:center}
+.sd-half_vertical .sd-chart{width:350px;height:350px;margin-top:4px}
+.sd-half_vertical .sd-text{flex:none;width:100%;padding:4px 16px 0;text-align:center}
+.sd-half_vertical .sd-title{font-size:24px;line-height:1.1;margin-bottom:4px}
+.sd-half_vertical.sd--long .sd-title{font-size:20px}
+.sd-half_vertical.sd--xlong .sd-title{font-size:18px}
+.sd-half_vertical .sd-date{font-size:17px;line-height:1.35}
+.sd-half_vertical .sd-time,.sd-half_vertical .sd-coords{display:none}
+.sd-half_vertical .sd-place{font-size:15px;line-height:1.3}
+.sd--empty .sd-chart{display:none}
+.sd--empty .sd-text{padding:0 10%;text-align:center}
+.sd.sd--bar{height:auto;min-height:0;flex:1 1 0}
+.sd--bar.sd-full .sd-chart{width:424px;height:424px}
+.sd--bar.sd-half_horizontal .sd-chart,.sd--bar.sd-quadrant .sd-chart{width:190px;height:190px}
+.sd--bar.sd-half_vertical .sd-chart{width:320px;height:320px}

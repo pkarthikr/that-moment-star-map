@@ -1,0 +1,59 @@
+---
+name: 'That Moment: Star Map'
+strategy: static
+refresh_interval: 1440
+static_data: '{"plugin": "that-moment"}'
+no_screen_padding: 'yes'
+dark_mode: 'no'
+custom_fields:
+- keyname: special_date
+  field_type: date
+  name: Special date
+  description: The day to draw. Any date, past or future.
+- keyname: special_time
+  field_type: time
+  name: Time
+  description: Local time at the location below, day or night. Defaults to 9:00 PM.
+  default: '21:00'
+  optional: true
+- keyname: location
+  field_type: lat_lon
+  name: Location
+  description: Where you were. Search for a city, or type latitude,longitude.
+- keyname: occasion
+  field_type: string
+  name: Title
+  description: What the date means to you.
+  placeholder: The night we met
+  maxlength: 60
+  optional: true
+- keyname: place_name
+  field_type: string
+  name: Place name
+  description: Printed under the date.
+  placeholder: Seattle, Washington
+  maxlength: 40
+  optional: true
+- keyname: background
+  field_type: select
+  name: Background
+  options:
+  - White paper: paper
+  - Black: night
+  default: paper
+- keyname: ink
+  field_type: select
+  name: Ink
+  description: Choose black and white for a TRMNL without red and yellow.
+  options:
+  - Red and yellow: color
+  - Black and white: mono
+  default: color
+- keyname: title_bar
+  field_type: select
+  name: Show title bar
+  description: Adds a strip with the plugin name along the bottom. The map shrinks to fit.
+  options:
+  - 'No': 'no'
+  - 'Yes': 'yes'
+  default: 'yes'

@@ -1,0 +1,15 @@
+{
+  "name": "that-moment-star-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TRMNL plugin that draws the sky over one place at one special moment",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "zip": "npm run build && cd plugin && zip -qX ../that-moment-trmnl.zip *"
+  },
+  "dependencies": {
+    "@fontsource/young-serif": "^6.0.0",
+    "esbuild": "^0.28.2"
+  }
+}
