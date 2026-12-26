@@ -9,7 +9,6 @@
     "zip": "npm run build && cd plugin && zip -qX ../that-moment-trmnl.zip *"
   },
   "dependencies": {
-    "@fontsource/young-serif": "^6.0.0",
     "esbuild": "^0.28.2"
   }
 }

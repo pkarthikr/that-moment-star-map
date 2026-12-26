@@ -45,6 +45,8 @@ Edit `src/`, then run `npm run build`. Never edit `plugin/`, which is generated.
 - `src/tz.js`: offline time zone lookup, unmodified
 - `data/`: star catalog and constellation lines
 
+Text uses Inter, which TRMNL supplies. No fonts are bundled.
+
 TRMNL allows 100 KB per file. `shared.liquid` is about 97 KB, mostly the time zone lookup.
 
 ## Credits

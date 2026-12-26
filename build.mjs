@@ -17,10 +17,8 @@ const shared=`{% comment %} That Moment: Star Map. Star data: d3-celestial (c) O
 `;
 fs.writeFileSync('plugin/shared.liquid',shared);
 const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M14 4l2.6 7.4L24 14l-7.4 2.6L14 24l-2.6-7.4L4 14l7.4-2.6z" fill="#fff"/></svg>');
-const font=fs.readFileSync('node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2').toString('base64');
 for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350],['quadrant',226]])
  fs.writeFileSync(`plugin/${l}.liquid`,`{% assign f = trmnl.plugin_settings.custom_fields_values %}
-<style>@font-face{font-family:"Young Serif";src:url(data:font/woff2;base64,${font}) format("woff2");font-display:block}</style>
 <div class="sd sd-${l}{% if f.background == 'night' %} sd--night{% endif %}{% if f.title_bar == 'yes' %} sd--bar{% endif %}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="${size}">
   <div class="sd-in">
   <div class="sd-chart"></div>
