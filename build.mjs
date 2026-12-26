@@ -10,7 +10,11 @@ const js=js0.replace('@STARS@',()=>stars).replace('@LINES@',()=>lines)+'\n';
 let tz=fs.readFileSync('src/tz.js','utf8').replace(/\n?\/\/# source.*$/m,'');
 if(/<\/script|endraw/i.test(tz+js)) throw 'unsafe';
 const css=transformSync(fs.readFileSync('src/style.css','utf8'),{loader:'css',minify:true}).code;
-const shared=`{% comment %} That Moment: Star Map. Star data: d3-celestial (c) Olaf Frohn, BSD-3-Clause. Time zones: @photostructure/tz-lookup, CC0. {% endcomment %}
+const shared=`{% comment %} That Moment: Star Map. Time zones: @photostructure/tz-lookup, CC0.
+Star and constellation data: d3-celestial, https://github.com/ofrohn/d3-celestial, under this license:
+
+${fs.readFileSync('data/LICENSE-d3-celestial.txt','utf8').trim()}
+{% endcomment %}
 {% raw %}<style>${css}</style>
 <script>${tz}</script>
 <script>${js}</script>{% endraw %}
