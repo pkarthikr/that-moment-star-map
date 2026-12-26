@@ -20,8 +20,8 @@ const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.o
 // Framework text classes for each layout: title, date, details
 const text={
  full:['title title--large lg:title--xxlarge portrait:title--xlarge lg:portrait:title--xxlarge','label label--large lg:label--xxlarge','label lg:label--xlarge'],
- half_horizontal:['title title--large lg:title--xlarge','label label--large lg:label--xlarge','label lg:label--large'],
- half_vertical:['title title--large portrait:title lg:title--xlarge','label label--large portrait:label--base lg:label--xlarge lg:portrait:label--xlarge','label lg:label--large'],
+ half_horizontal:['title title--large lg:title--xxlarge','label label--large lg:label--xxlarge','label lg:label--xlarge'],
+ half_vertical:['title title--large lg:title--xlarge','label label--large portrait:label--base lg:label--xlarge lg:portrait:label--xlarge','label lg:label--large'],
  quadrant:['title title--small lg:title--large','label label--small lg:label--large','label label--small lg:label--base'],
 };
 for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350],['quadrant',226]]){
@@ -32,15 +32,15 @@ for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350
   <div class="sd-in">
     <div class="sd-chart"></div>
     <div class="sd-text flex flex--col gap--xsmall">
-      <span class="sd-title ${t} {{ fg }}" data-clamp="3">{{ f.occasion | escape }}</span>
+      <span class="sd-title ${t} {{ fg }}">{{ f.occasion | escape }}</span>
       <span class="sd-date ${d} {{ fg }}"></span>
       <span class="sd-time ${m} {{ fg }}"></span>
-      <span class="sd-place ${m} {{ fg }}" data-clamp="2">{{ f.place_name | escape }}</span>
+      <span class="sd-place ${m} {{ fg }}">{{ f.place_name | escape }}</span>
       <span class="sd-coords ${m} {{ fg }}${l=='quadrant'?' hidden lg:block':l=='half_vertical'?' hidden portrait:block lg:block':''}"></span>
     </div>
   </div>
 </div>
-{% if f.title_bar == 'yes' %}<div class="title_bar"><img class="image" src="${icon}"><span class="title">That Moment</span>{% unless trmnl.plugin_settings.instance_name contains 'That Moment' %}<span class="instance">{{ trmnl.plugin_settings.instance_name | escape }}</span>{% endunless %}</div>{% endif %}
+{% unless f.title_bar == false or f.title_bar == 'false' %}<div class="title_bar"><img class="image" src="${icon}"><span class="title">That Moment</span>{% unless trmnl.plugin_settings.instance_name contains 'That Moment' %}<span class="instance">{{ trmnl.plugin_settings.instance_name | escape }}</span>{% endunless %}</div>{% endunless %}
 <script>StarDate.run();</script>
 `);
 }

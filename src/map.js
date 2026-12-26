@@ -203,6 +203,14 @@
     }
     var d = [+dm[1], +dm[2], +dm[3]], t = parseTime(v.time), box = sel("chart");
     var size = Math.floor(Math.min(box.clientWidth, box.clientHeight)) || +v.size;
+    // redraw if the space for the map changes, as when the markup editor switches device
+    box.sdSize = size;
+    if (!box.sdWatch && window.ResizeObserver) {
+      box.sdWatch = new ResizeObserver(function () {
+        if (Math.abs(Math.floor(Math.min(box.clientWidth, box.clientHeight)) - box.sdSize) > 1) render(el);
+      });
+      box.sdWatch.observe(box);
+    }
     box.innerHTML = chart(toUTC(d, t, ll[0], ll[1]), ll[0], ll[1], size, inkFor(el, v.ink), v.background == "night");
     var face = new Date(Date.UTC(d[0], d[1] - 1, d[2], t[0], t[1])), loc = v.locale || "en-US";
     function fmt(o) { o.timeZone = "UTC"; try { return face.toLocaleString(loc, o); } catch (e) { return face.toLocaleString("en-US", o); } }

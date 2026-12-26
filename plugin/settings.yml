@@ -62,10 +62,7 @@ custom_fields:
   - Black and white: mono
   default: auto
 - keyname: title_bar
-  field_type: select
+  field_type: boolean
   name: Show title bar
   description: Adds a strip with the plugin name along the bottom. The map shrinks to fit.
-  options:
-  - 'No': 'no'
-  - 'Yes': 'yes'
-  default: 'yes'
+  default: true
