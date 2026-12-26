@@ -6,6 +6,17 @@ static_data: '{"plugin": "that-moment"}'
 no_screen_padding: 'yes'
 dark_mode: 'no'
 custom_fields:
+- keyname: about
+  field_type: author_bio
+  name: About This Plugin
+  category: personal,art
+  email_address: hello@pkarthikr.in
+  description: >-
+    Some moments deserve a place on the wall. That Moment draws the real sky over the place you choose, at the date and time you choose: the night you met, your wedding, the minute your child was born.<br /><br />
+    Every star is placed from a real star catalog, using the time zone and daylight saving rules in force at that place on that day. You also get the constellation lines, the five planets visible to the naked eye, and the Moon in its true phase. If your moment was in daylight, the Sun is there too, along with the stars that were hidden behind it.<br /><br />
+    To set it up, pick a date, a time and a location, then add a title such as "The Night We Met". Choose a white or black background, and red and yellow or black and white ink to suit your TRMNL.<br /><br />
+    Reading the map: north is at the top and east is on the left, because you are looking up. The edge of the circle is the horizon. The Sun and Moon are drawn larger than life.<br /><br />
+    Star and constellation data come from <a href="https://github.com/ofrohn/d3-celestial" class="underline">d3-celestial</a> by Olaf Frohn.
 - keyname: special_date
   field_type: date
   name: Special date

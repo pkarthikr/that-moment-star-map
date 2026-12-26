@@ -40,12 +40,12 @@ See [docs/accuracy.md](docs/accuracy.md) for how positions were checked.
 Edit `src/`, then run `npm run build`. Never edit `plugin/`, which is generated.
 
 - `src/map.js`: astronomy and drawing
-- `src/style.css`: the four layouts
+- `src/style.css`: the four layouts, which scale to any screen size and orientation
 - `src/settings.yml`: plugin settings form
 - `src/tz.js`: offline time zone lookup, unmodified
 - `data/`: star catalog and constellation lines
 
-TRMNL allows 100 KB per file. `shared.liquid` is about 96 KB, mostly the time zone lookup.
+TRMNL allows 100 KB per file. `shared.liquid` is about 97 KB, mostly the time zone lookup.
 
 ## Credits
 See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

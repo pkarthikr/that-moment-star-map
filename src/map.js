@@ -98,7 +98,7 @@
   // ---- drawing
   function f(x) { return Math.round(x * 10) / 10; }
   function chart(utc, lat, lon, size, mono, night) {
-    var s = sky(utc, lat, lon), C = size / 2, k = Math.max(0.62, Math.min(1.6, size / 448));
+    var s = sky(utc, lat, lon), C = size / 2, k = Math.max(0.62, Math.min(3, size / 448));
     var rim = Math.round(15 * Math.max(0.8, k)), R = C - rim - 2;
     var RED = mono ? "#fff" : "#f00", YEL = mono ? "#fff" : "#ff0", ink = night ? "#fff" : "#000";
     function xy(h) { // stereographic, as seen looking up: north at top, east at left

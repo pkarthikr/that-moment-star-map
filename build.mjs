@@ -22,6 +22,7 @@ for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350
  fs.writeFileSync(`plugin/${l}.liquid`,`{% assign f = trmnl.plugin_settings.custom_fields_values %}
 <style>@font-face{font-family:"Young Serif";src:url(data:font/woff2;base64,${font}) format("woff2");font-display:block}</style>
 <div class="sd sd-${l}{% if f.background == 'night' %} sd--night{% endif %}{% if f.title_bar == 'yes' %} sd--bar{% endif %}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="${size}">
+  <div class="sd-in">
   <div class="sd-chart"></div>
   <div class="sd-text">
     <div class="sd-title">{{ f.occasion | escape }}</div>
@@ -29,6 +30,7 @@ for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350
     <div class="sd-time"></div>
     <div class="sd-place">{{ f.place_name | escape }}</div>
     <div class="sd-coords"></div>
+  </div>
   </div>
 </div>
 {% if f.title_bar == 'yes' %}<div class="title_bar"><img class="image" src="${icon}"><span class="title">That Moment</span>{% unless trmnl.plugin_settings.instance_name contains 'That Moment' %}<span class="instance">{{ trmnl.plugin_settings.instance_name | escape }}</span>{% endunless %}</div>{% endif %}
