@@ -1,14 +1,15 @@
 {% assign f = trmnl.plugin_settings.custom_fields_values %}
-<div class="sd sd-half_vertical{% if f.background == 'night' %} sd--night{% endif %}{% if f.title_bar == 'yes' %} sd--bar{% endif %}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="350">
+{% if f.background == 'night' %}{% assign bg = 'bg--black' %}{% assign fg = 'text--white' %}{% else %}{% assign bg = 'bg--white' %}{% assign fg = 'text--black' %}{% endif %}
+<div class="layout sd sd-half_vertical {{ bg }}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="350">
   <div class="sd-in">
-  <div class="sd-chart"></div>
-  <div class="sd-text">
-    <div class="sd-title">{{ f.occasion | escape }}</div>
-    <div class="sd-date"></div>
-    <div class="sd-time"></div>
-    <div class="sd-place">{{ f.place_name | escape }}</div>
-    <div class="sd-coords"></div>
-  </div>
+    <div class="sd-chart"></div>
+    <div class="sd-text flex flex--col gap--xsmall">
+      <span class="sd-title title title--large portrait:title lg:title--xlarge {{ fg }}" data-clamp="3">{{ f.occasion | escape }}</span>
+      <span class="sd-date label label--large portrait:label--base lg:label--xlarge lg:portrait:label--xlarge {{ fg }}"></span>
+      <span class="sd-time label lg:label--large {{ fg }}"></span>
+      <span class="sd-place label lg:label--large {{ fg }}" data-clamp="2">{{ f.place_name | escape }}</span>
+      <span class="sd-coords label lg:label--large {{ fg }} hidden portrait:block lg:block"></span>
+    </div>
   </div>
 </div>
 {% if f.title_bar == 'yes' %}<div class="title_bar"><img class="image" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%2213%22%2F%3E%3Cpath%20d%3D%22M14%204l2.6%207.4L24%2014l-7.4%202.6L14%2024l-2.6-7.4L4%2014l7.4-2.6z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E"><span class="title">That Moment</span>{% unless trmnl.plugin_settings.instance_name contains 'That Moment' %}<span class="instance">{{ trmnl.plugin_settings.instance_name | escape }}</span>{% endunless %}</div>{% endif %}

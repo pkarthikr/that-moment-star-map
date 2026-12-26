@@ -100,7 +100,7 @@
   function chart(utc, lat, lon, size, mono, night) {
     var s = sky(utc, lat, lon), C = size / 2, k = Math.max(0.62, Math.min(3, size / 448));
     var rim = Math.round(15 * Math.max(0.8, k)), R = C - rim - 2;
-    var RED = mono ? "#fff" : "#f00", YEL = mono ? "#fff" : "#ff0", ink = night ? "#fff" : "#000";
+    var gray = mono == "gray", RED = gray ? "#999" : mono ? "#fff" : "#f00", YEL = mono ? "#fff" : "#ff0", ink = night ? "#fff" : "#000";
     function xy(h) { // stereographic, as seen looking up: north at top, east at left
       var r = R * Math.tan((90 - h[0]) / 2 * D);
       return [C - r * sin(h[1] * D), C - r * cos(h[1] * D)];
@@ -121,7 +121,7 @@
         pa = pb;
       }
     });
-    g.push('<path d="' + path + '" fill="none" stroke="' + RED + '" stroke-width="' + (k > 1.3 ? 2 : 1) + '"' + (mono ? ' stroke-dasharray="1 3"' : "") + ' shape-rendering="crispEdges"/>');
+    g.push('<path d="' + path + '" fill="none" stroke="' + RED + '" stroke-width="' + (k > 1.3 ? 2 : 1) + '"' + (mono && !gray ? ' stroke-dasharray="1 3"' : "") + ' shape-rendering="crispEdges"/>');
     var lim = k < 0.8 ? 4.3 : 9;
     for (i = 0; i < STARS.length; i += 5) {
       var mag = A.indexOf(STARS[i + 4]) / 9 - 1.5;
@@ -183,6 +183,15 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + " " + size + '">' + g.join("") + "</svg>";
   }
 
+  // false: red and yellow; true: black and white; "gray": white with gray lines
+  function inkFor(el, choice) {
+    if (choice == "color") return false;
+    if (choice == "mono") return true;
+    var c = (el.closest(".screen") || {}).className || "";
+    if (/screen--color/.test(c)) return false;
+    return /screen--(2|4)bit/.test(c) ? "gray" : /screen--(grayscale|1bit)/.test(c);
+  }
+
   function render(el) {
     var v = el.dataset, sel = function (c) { return el.querySelector(".sd-" + c); };
     var dm = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v.date || ""), ll = (v.location || "").split(",").map(parseFloat);
@@ -194,14 +203,12 @@
     }
     var d = [+dm[1], +dm[2], +dm[3]], t = parseTime(v.time), box = sel("chart");
     var size = Math.floor(Math.min(box.clientWidth, box.clientHeight)) || +v.size;
-    box.innerHTML = chart(toUTC(d, t, ll[0], ll[1]), ll[0], ll[1], size, v.ink == "mono", v.background == "night");
+    box.innerHTML = chart(toUTC(d, t, ll[0], ll[1]), ll[0], ll[1], size, inkFor(el, v.ink), v.background == "night");
     var face = new Date(Date.UTC(d[0], d[1] - 1, d[2], t[0], t[1])), loc = v.locale || "en-US";
     function fmt(o) { o.timeZone = "UTC"; try { return face.toLocaleString(loc, o); } catch (e) { return face.toLocaleString("en-US", o); } }
     sel("date").textContent = fmt({ year: "numeric", month: "long", day: "numeric" });
     sel("time").textContent = fmt({ hour: "numeric", minute: "2-digit" });
     sel("coords").textContent = Math.abs(ll[0]).toFixed(2) + "\u00b0 " + (ll[0] < 0 ? "S" : "N") + ", " + Math.abs(ll[1]).toFixed(2) + "\u00b0 " + (ll[1] < 0 ? "W" : "E");
-    var n = sel("title").textContent.trim().length;
-    el.classList.toggle("sd--long", n > 22); el.classList.toggle("sd--xlong", n > 40);
   }
   function run() { [].forEach.call(document.querySelectorAll(".sd"), render); }
   window.StarDate = { run: run, _sky: sky, _toUTC: toUTC };

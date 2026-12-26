@@ -14,7 +14,7 @@ custom_fields:
   description: >-
     Some moments deserve a place on the wall. That Moment draws the real sky over the place you choose, at the date and time you choose: the night you met, your wedding, the minute your child was born.<br /><br />
     Every star is placed from a real star catalog, using the time zone and daylight saving rules in force at that place on that day. You also get the constellation lines, the five planets visible to the naked eye, and the Moon in its true phase. If your moment was in daylight, the Sun is there too, along with the stars that were hidden behind it.<br /><br />
-    To set it up, pick a date, a time and a location, then add a title such as "The Night We Met". Choose a white or black background, and red and yellow or black and white ink to suit your TRMNL.<br /><br />
+    To set it up, pick a date, a time and a location, then add a title such as "The Night We Met". Choose a white or black background. On a TRMNL with red and yellow ink, those colors are used automatically.<br /><br />
     Reading the map: north is at the top and east is on the left, because you are looking up. The edge of the circle is the horizon. The Sun and Moon are drawn larger than life.<br /><br />
     Star and constellation data come from <a href="https://github.com/ofrohn/d3-celestial" class="underline">d3-celestial</a> by Olaf Frohn.
 - keyname: special_date
@@ -55,11 +55,12 @@ custom_fields:
 - keyname: ink
   field_type: select
   name: Ink
-  description: Choose black and white for a TRMNL without red and yellow.
+  description: Automatic uses red and yellow when your TRMNL has them.
   options:
+  - Automatic: auto
   - Red and yellow: color
   - Black and white: mono
-  default: color
+  default: auto
 - keyname: title_bar
   field_type: select
   name: Show title bar

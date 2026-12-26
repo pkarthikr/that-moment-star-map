@@ -23,7 +23,7 @@ Add the plugin once per date to keep several moments in one playlist.
 | Location | City search or `latitude,longitude` |
 | Title, Place name | Optional text beside the map |
 | Background | White paper or black |
-| Ink | Red and yellow, or black and white |
+| Ink | Automatic (red and yellow where the screen has them), or choose |
 | Show title bar | On by default. Shows the copy's own name once you rename it |
 
 ## How it works
@@ -40,12 +40,12 @@ See [docs/accuracy.md](docs/accuracy.md) for how positions were checked.
 Edit `src/`, then run `npm run build`. Never edit `plugin/`, which is generated.
 
 - `src/map.js`: astronomy and drawing
-- `src/style.css`: the four layouts, which scale to any screen size and orientation
+- `src/style.css`: sizes the map beside or above the text. Text styling comes from the TRMNL Framework
 - `src/settings.yml`: plugin settings form
 - `src/tz.js`: offline time zone lookup, unmodified
 - `data/`: star catalog and constellation lines
 
-Text uses Inter, which TRMNL supplies. No fonts are bundled.
+Text uses the TRMNL Framework's title and label classes, so fonts and sizes follow the device. No fonts are bundled.
 
 TRMNL allows 100 KB per file. `shared.liquid` is about 97 KB, mostly the time zone lookup.
 

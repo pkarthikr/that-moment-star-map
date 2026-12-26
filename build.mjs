@@ -17,22 +17,32 @@ const shared=`{% comment %} That Moment: Star Map. Star data: d3-celestial (c) O
 `;
 fs.writeFileSync('plugin/shared.liquid',shared);
 const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13"/><path d="M14 4l2.6 7.4L24 14l-7.4 2.6L14 24l-2.6-7.4L4 14l7.4-2.6z" fill="#fff"/></svg>');
-for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350],['quadrant',226]])
+// Framework text classes for each layout: title, date, details
+const text={
+ full:['title title--large lg:title--xxlarge portrait:title--xlarge lg:portrait:title--xxlarge','label label--large lg:label--xxlarge','label lg:label--xlarge'],
+ half_horizontal:['title title--large lg:title--xlarge','label label--large lg:label--xlarge','label lg:label--large'],
+ half_vertical:['title title--large portrait:title lg:title--xlarge','label label--large portrait:label--base lg:label--xlarge lg:portrait:label--xlarge','label lg:label--large'],
+ quadrant:['title title--small lg:title--large','label label--small lg:label--large','label label--small lg:label--base'],
+};
+for(const [l,size] of [['full',464],['half_horizontal',226],['half_vertical',350],['quadrant',226]]){
+ const [t,d,m]=text[l];
  fs.writeFileSync(`plugin/${l}.liquid`,`{% assign f = trmnl.plugin_settings.custom_fields_values %}
-<div class="sd sd-${l}{% if f.background == 'night' %} sd--night{% endif %}{% if f.title_bar == 'yes' %} sd--bar{% endif %}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="${size}">
+{% if f.background == 'night' %}{% assign bg = 'bg--black' %}{% assign fg = 'text--white' %}{% else %}{% assign bg = 'bg--white' %}{% assign fg = 'text--black' %}{% endif %}
+<div class="layout sd sd-${l} {{ bg }}" data-date="{{ f.special_date | escape }}" data-time="{{ f.special_time | escape }}" data-location="{{ f.location | escape }}" data-background="{{ f.background | escape }}" data-ink="{{ f.ink | escape }}" data-locale="{{ trmnl.user.locale | escape }}" data-size="${size}">
   <div class="sd-in">
-  <div class="sd-chart"></div>
-  <div class="sd-text">
-    <div class="sd-title">{{ f.occasion | escape }}</div>
-    <div class="sd-date"></div>
-    <div class="sd-time"></div>
-    <div class="sd-place">{{ f.place_name | escape }}</div>
-    <div class="sd-coords"></div>
-  </div>
+    <div class="sd-chart"></div>
+    <div class="sd-text flex flex--col gap--xsmall">
+      <span class="sd-title ${t} {{ fg }}" data-clamp="3">{{ f.occasion | escape }}</span>
+      <span class="sd-date ${d} {{ fg }}"></span>
+      <span class="sd-time ${m} {{ fg }}"></span>
+      <span class="sd-place ${m} {{ fg }}" data-clamp="2">{{ f.place_name | escape }}</span>
+      <span class="sd-coords ${m} {{ fg }}${l=='quadrant'?' hidden lg:block':l=='half_vertical'?' hidden portrait:block lg:block':''}"></span>
+    </div>
   </div>
 </div>
 {% if f.title_bar == 'yes' %}<div class="title_bar"><img class="image" src="${icon}"><span class="title">That Moment</span>{% unless trmnl.plugin_settings.instance_name contains 'That Moment' %}<span class="instance">{{ trmnl.plugin_settings.instance_name | escape }}</span>{% endunless %}</div>{% endif %}
 <script>StarDate.run();</script>
 `);
+}
 fs.copyFileSync('src/settings.yml','plugin/settings.yml');
 for(const f of fs.readdirSync('plugin')) console.log(f,fs.statSync('plugin/'+f).size);
